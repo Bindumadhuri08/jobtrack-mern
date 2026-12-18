@@ -175,6 +175,7 @@ export default function ApplicationsPage() {
                 <tr>
                   <th>Company / Position</th>
                   <th>Status</th>
+                  <th className="hide-sm">Salary</th>
                   <th className="hide-sm">Location</th>
                   <th className="hide-sm">Applied</th>
                   <th>Follow-up</th>
@@ -210,6 +211,7 @@ export default function ApplicationsPage() {
                         ))}
                       </select>
                     </td>
+                    <td className="hide-sm">{a.salary || '-'}</td>
                     <td className="hide-sm">
                       {a.location || '-'}
                       <div className="muted small">{a.workMode}</div>

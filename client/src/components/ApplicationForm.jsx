@@ -16,6 +16,7 @@ export const emptyApplication = () => ({
   jobUrl: '',
   appliedDate: todayInput(),
   followUpDate: '',
+  salary: '',
   notes: '',
 });
 
@@ -79,6 +80,7 @@ export default function ApplicationForm({ initialValues, onSubmit, submitLabel =
             </option>
           ))}
         </FormField>
+        <FormField label="Salary" name="salary" type="number" value={values.salary} onChange={handleChange} error={errors.salary} min={0} hint="0 if not applicable" />
 
         <FormField label="Location" name="location" value={values.location} onChange={handleChange} error={errors.location} maxLength={100} />
         <FormField label="Job URL" name="jobUrl" type="url" placeholder="https://" value={values.jobUrl} onChange={handleChange} error={errors.jobUrl} />

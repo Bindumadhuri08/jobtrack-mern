@@ -12,7 +12,7 @@ Built with **MongoDB, Express.js, React and Node.js**.
 | Area | What it does |
 |---|---|
 | **Accounts** | Register, log in and log out. Passwords are hashed with bcrypt and sessions use JWT. A refresh keeps you logged in, and an expired or tampered token logs you out. |
-| **Applications (CRUD)** | Add, view, edit and delete applications: company, position, status, work mode, location, job URL, applied date, follow-up date and notes. |
+| **Applications (CRUD)** | Add, view, edit and delete applications: company, position, status, salary, work mode, location, job URL, applied date, follow-up date and notes. |
 | **Status pipeline** | Wishlist → Applied → Interview → Offer / Rejected. You can change the status inline from the list. |
 | **Search, filter, sort, paginate** | Search company or position (debounced). Filter by status and sort by newest, oldest, company or follow-up date. Filters are kept in the URL, so they survive a refresh. |
 | **Dashboard** | Total applications, interviews, offers and response rate; a pipeline chart; follow-ups that are due or overdue; recently added applications. |

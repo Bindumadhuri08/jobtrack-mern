@@ -13,8 +13,12 @@ export function validateApplication(values) {
   if (values.jobUrl.trim() && !/^https?:\/\/\S+$/i.test(values.jobUrl.trim())) {
     errors.jobUrl = 'Job URL must start with http:// or https://';
   }
+  
   if (values.appliedDate && values.followUpDate && values.followUpDate < values.appliedDate) {
     errors.followUpDate = 'Follow-up date cannot be before the applied date';
+  }
+  if (values.salary !== undefined && values.salary !== '' && (isNaN(values.salary) || values.salary < 0)) {
+    errors.salary = 'Salary must be a non-negative number';
   }
   if (values.notes.length > 2000) errors.notes = 'Notes must be at most 2000 characters';
   return errors;
