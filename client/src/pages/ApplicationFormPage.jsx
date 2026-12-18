@@ -17,6 +17,7 @@ const toFormValues = (a) => ({
   jobUrl: a.jobUrl || '',
   appliedDate: toDateInput(a.appliedDate),
   followUpDate: toDateInput(a.followUpDate),
+  salary: a.salary || '',
   notes: a.notes || '',
 });
 

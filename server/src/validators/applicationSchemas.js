@@ -25,7 +25,10 @@ const applicationFields = {
   jobUrl: optionalUrl,
   appliedDate: optionalDate,
   followUpDate: optionalDate,
-  salary: z.coerce.number().min(0, 'Salary must be non-negative').optional(),
+  salary: z.preprocess(
+    (value) => (value === '' ? null : value),
+    z.coerce.number().min(0, 'Salary must be non-negative').nullable().optional(),
+  ),
   notes: z.string().trim().max(2000, 'Notes must be at most 2000 characters').optional(),
 };
 
