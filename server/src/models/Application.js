@@ -16,6 +16,7 @@ const applicationSchema = new mongoose.Schema(
     jobUrl: { type: String, trim: true, maxlength: 500, default: '' },
     appliedDate: { type: Date, default: Date.now },
     followUpDate: { type: Date, default: null },
+    salary: { type: Number, min: 0, default: null },
     notes: { type: String, trim: true, maxlength: 2000, default: '' },
   },
   { timestamps: true },
