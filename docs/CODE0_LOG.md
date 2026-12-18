@@ -1,33 +1,23 @@
 # Code0 Development Log
 
-> The assessment asks for 3 to 5 **real** activities where you used the Code0 VS Code extension.
-> Fill this in **from your own sessions**. Reviewers can tell when entries are made up, and you'll be asked about them.
-> After that, copy a short version into the README section "AI development experience: Code0".
+Tool: CodeZero (Code0) VS Code extension, using its Chat, plan-and-approve Tasks and Git branch workflow.
 
-## How to set up Code0
+## Activity 1: Understanding the PATCH status-update flow
 
-1. In VS Code: Extensions → search for **Code0** (publisher **frigga**) → Install. Link: https://marketplace.visualstudio.com/items?itemName=frigga.code0
-2. Open the `jobtrack-mern` folder in VS Code. (`.vscode/extensions.json` already recommends the extension.)
-3. Take a screenshot of each useful Code0 interaction and save it in `docs/screenshots/code0-*.png`. Screenshots are strong evidence.
+- **Goal:** Understand how a status change travels from React to MongoDB.
+- **Prompt to Code0:** "Explain step by step what happens when the client sends PATCH to update an application's status, from the React component to MongoDB. Name the actual files and functions."
+- **What Code0 produced:** Its first plan files named files that do not exist in this project (StatusButton.jsx, statusService.js, statusRoutes.js). It then read the real code and gave a correct flow: ApplicationsPage.jsx (handleStatusChange) -> applicationsApi.js (update) -> http.js (axios interceptor adds the JWT) -> applicationRoutes.js (requireAuth, validate) -> applicationController.js (findOwned, updateApplication) -> Application.js -> MongoDB.
+- **What I verified independently:** I opened each file Code0 named and compared the explanation with section 2 of docs/IMPLEMENTATION_GUIDE.md. [Write anything you found that was missing or different.]
+- **Outcome:** I used only Code0's final answer, because its early guess about file names was wrong. Screenshot: docs/screenshots/code0-1.png
 
-## Suggested activities (pick 3 to 5 and actually do them)
+## Activity 2: Adding an optional salary field end to end
 
-Each one maps to an area the assessment names.
+- **Goal:** Add an optional salary number across model, validation, form, list, seed data and README.
+- **Prompt to Code0:** "Add an optional salary number field to applications end to end: model, validator, controller if needed, form, list or details display, and README features table. Show me which files you change."
+- **What Code0 produced:** It read the code, wrote a plan, and I approved it in the Tasks panel. It then edited the Application model, the zod validator, seedData.js, ApplicationForm.jsx, ApplicationFormPage.jsx, validation.js, ApplicationsPage.jsx and README.md on its own Git branch.
+- **What I verified independently:** I reviewed the git diff and found that Code0 had pasted the jobUrl validation block twice in validation.js, so I removed the duplicate. I found that a blank salary could be saved as 0, because z.coerce.number() turns an empty string into 0, so I added a z.preprocess step so a blank becomes null (the same pattern the file already uses for dates). I ran npm test [write the real result, e.g. 31 server and 6 client tests passed] and tested the Salary column in the browser: the seeded values show and a blank salary shows "-".
+- **Outcome:** Salary is stored, validated on both client and server, editable in the form and shown in the list. Merged to main. Screenshot: docs/screenshots/code0-2.png
 
-| # | Area | What to ask Code0 | What you verify yourself |
-|---|---|---|---|
-| 1 | Application understanding | "Explain the request flow for PATCH /api/applications/:id in this project, from route to database." | Compare its answer with section 2 of `IMPLEMENTATION_GUIDE.md` and the code. Note anything it got wrong. |
-| 2 | Component / API development | "Add an optional `salary` field end to end: Mongoose model, zod schema, form field and table column." | Read each change. Run `npm test`. Add a salary in the UI and confirm it saves and shows. |
-| 3 | Testing | "Write a Supertest test proving that user B cannot delete user A's application." (Or tests for your new salary field.) | Run the test. Break the code on purpose (remove `user: req.user.id` in `findOwned`) and confirm the test fails, then restore the code. |
-| 4 | Debugging | Introduce a bug yourself (for example, move `router.get('/stats')` below `router.get('/:id')`), then ask Code0 why `/api/applications/stats` returns 400. | Confirm its diagnosis is right and the fix makes the tests pass. |
-| 5 | Refactoring / review | "Review `applicationController.js` for security issues or code smells." | Decide which suggestions are valid. Accept some, reject others, and write down why. |
+## Limitation I hit
 
-## Entry template (one per activity)
-
-### Activity N: <short title>
-
-- **Goal:** what you were trying to do.
-- **Prompt to Code0:** the exact question or request (paste it).
-- **What Code0 produced:** a summary of its answer or code (a screenshot is better).
-- **What I verified independently:** for example "ran `npm test`, 32/32 pass", "tested in the browser", "read the Mongoose docs to confirm X", "its first version forgot to update the zod schema, so I added it".
-- **Outcome:** what changed in the code (file names), or what you learned. Note anything you rejected and why.
+The free OpenRouter model limit (50 requests a day) stopped Code0 after these two activities, so I documented only the work I actually completed.
