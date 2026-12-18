@@ -100,7 +100,7 @@ Error codes: `400` validation failed or malformed id/JSON · `401` missing, inva
 **Prerequisites:** Node.js 20 or later and npm. MongoDB is optional; see the options below.
 
 ```bash
-git clone https://github.com/<your-username>/jobtrack-mern.git
+git clone https://github.com/<Bindumadhuri08/jobtrack-mern.git
 cd jobtrack-mern
 npm run install:all          # installs root, server and client dependencies
 ```
